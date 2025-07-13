@@ -25,7 +25,7 @@ prepare_ID(work_dir,
            output = "txid.txt",
            fail_output = "missing_ID.txt",
            dup_output = "duplicate_ID.txt",
-           make_db = FALSE)
+           make_db = TRUE)
 ```
 ## Parameters
 
@@ -35,7 +35,7 @@ prepare_ID(work_dir,
 - **output** – Filename for output file containing unique taxIDs (default: “txid.txt”).  
 - **fail_output** – Filename for output file listing bacterial names with missing taxIDs (default: “missing_ID.txt”).  
 - **dup_output** – Filename for output file listing duplicate taxIDs and their species names (default: “duplicate_ID.txt”).  
-- **make_db** – Logical flag to create the taxonomy database using prepareDatabase() if set to TRUE (default: FALSE).  
+- **make_db** – Logical flag to create the taxonomy database using prepareDatabase() if set to TRUE (default: TRUE).  
 
 ## Input File Format (bacterial_file)
 
