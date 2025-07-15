@@ -1,5 +1,5 @@
 
-# create_Smatrix()
+# derive_Smatrix()
 
 This R function computes a species-level metabolic transformation matrix (S-matrix) by multiplying a KO-by-species table with an Enzymatic Metabolite Matrix (EMM).
 
@@ -17,7 +17,7 @@ This function implements the **Predicted Relative Metabolomic Turnover (PRMT)** 
 ## Usage
 
 ```r
-create_Smatrix(
+derive_Smatrix(
     emm_path,
     spe_by_kos_path,
     output_dir = ".",
@@ -42,7 +42,7 @@ Two `.csv` files will be created:
 ## Example
 
 ```r
-create_Smatrix(
+derive_Smatrix(
   emm_path = "EMM.mat.rda",
   spe_by_kos_path = "ko_by_species.txt",
   output_dir = "output",
