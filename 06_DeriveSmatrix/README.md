@@ -30,7 +30,7 @@ derive_Smatrix(
 - `emm_path`: Path to the `.rda` file containing the `EMM.mat` object (KO-metabolite matrix).
 - `spe_by_kos_path`: Path to a tab-separated `.txt` file of the KO-by-species matrix (e.g., KO counts or binary presence/absence).
 - `output_dir`: Directory to store output files (default: current working directory).
-- `output_prefix`: Prefix for output filenames (default: `SmatrixAtStrainsLevelResolution`).
+- `output_prefix`: Prefix for output filenames (default: `SmatrixAtSpeciesLevelResolution`).
 
 ## Outputs
 
