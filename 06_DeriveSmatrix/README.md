@@ -21,7 +21,7 @@ derive_Smatrix(
     emm_path,
     spe_by_kos_path,
     output_dir = ".",
-    output_prefix = "SmatrixAtStrainsLevelResolution"
+    output_prefix = "SmatrixAtSpeciesLevelResolution"
 )
 ```
 
