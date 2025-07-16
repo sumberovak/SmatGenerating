@@ -14,7 +14,7 @@ buildKEGGMatrix <- function(input_dir, output_file, save_files = TRUE, verbose =
   
   # Iterate through each .annot file
   for (TXT_path in txt_files) {
-    TXT <- basename(TXT_path)  # jen název souboru pro parsování ID
+    TXT <- basename(TXT_path)  
     filename_parts <- strsplit(TXT, "\\.")[[1]]
     infoNCBItxnID <- filename_parts[2]
     
