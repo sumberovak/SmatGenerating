@@ -41,4 +41,6 @@ prepare_db <- function(work_dir, db_file = "accessionTaxa.sql", force = FALSE) {
   message("Creating accessionTaxa database at: ", db_path)
   prepareDatabase(db_path)
   message("The database was successfully created.")
+
+  return(db_path)
 }
