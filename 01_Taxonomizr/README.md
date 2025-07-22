@@ -1,6 +1,7 @@
-## `prepare_db()` Function
+# Taxonomic ID Mapping with taxonomizr in R
+## prepare_db()
 
-The `prepare_db()` function creates a local SQLite taxonomy database (`accessionTaxa.sql`) required for mapping organism names to taxonomic IDs using the [`taxonomizr`](https://cran.r-project.org/package=taxonomizr) R package.
+The `prepare_db()` function creates a local taxonomy database (`accessionTaxa.sql`) required for mapping organism names to taxonomic IDs using the [`taxonomizr`](https://cran.r-project.org/package=taxonomizr) R package.
 
 ### Usage
 
