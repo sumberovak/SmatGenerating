@@ -1,3 +1,35 @@
+## `prepare_db()` Function
+
+The `prepare_db()` function creates a local SQLite taxonomy database (`accessionTaxa.sql`) required for mapping organism names to taxonomic IDs using the [`taxonomizr`](https://cran.r-project.org/package=taxonomizr) R package.
+
+### Usage
+
+```r
+prepare_db(work_dir = "data/taxonomy", db_file = "accessionTaxa.sql", force = FALSE)
+```
+
+### Arguments
+
+| Argument    | Description |
+|-------------|-------------|
+| `work_dir`  | Path to the directory where the database file will be stored (will be created if it does not exist). |
+| `db_file`   | Name of the database file. Default is `"accessionTaxa.sql"`. |
+| `force`     | If `TRUE`, allows overwriting an existing database (user confirmation required). Default is `FALSE`. |
+
+### Behavior
+
+- If the database already exists and `force = FALSE`, the function will skip overwriting and exit silently.
+- If `force = TRUE`, the user will be prompted to confirm overwriting the existing database.
+- The function automatically downloads and builds the taxonomy database using `prepareDatabase()` from the `taxonomizr` package.
+- Returns the full path to the created database file.
+
+### Example
+
+```r
+db_path <- prepare_db(work_dir = "results/taxdb", force = TRUE)
+```
+
+---
 ## prepare_ID()
 
 ### Description
