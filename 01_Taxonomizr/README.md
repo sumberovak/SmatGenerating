@@ -8,13 +8,10 @@ The `prepare_db()` function creates a local SQLite taxonomy database (`accession
 prepare_db(work_dir = "data/taxonomy", db_file = "accessionTaxa.sql", force = FALSE)
 ```
 
-### Arguments
-
-| Argument    | Description |
-|-------------|-------------|
-| `work_dir`  | Path to the directory where the database file will be stored (will be created if it does not exist). |
-| `db_file`   | Name of the database file. Default is `"accessionTaxa.sql"`. |
-| `force`     | If `TRUE`, allows overwriting an existing database (user confirmation required). Default is `FALSE`. |
+### Parameters
+- **work_dir** -  Path to the directory where the database file will be stored (will be created if it does not exist).
+- **db_file** - Name of the database file (default: `"accessionTaxa.sql"`).
+- **force** - If `TRUE`, allows overwriting an existing database (user confirmation required) (default: `FALSE`). 
 
 ### Behavior
 
@@ -34,7 +31,7 @@ db_path <- prepare_db(work_dir = "results/taxdb", force = TRUE)
 
 ### Description
 
-The `prepare_ID()` function maps bacterial species names to their corresponding taxonomic IDs (taxIDs) using taxonomizr R package. It reads a list of bacterial names, verifies input format, and creates outputs:
+The `prepare_ID()` function maps bacterial species names to their corresponding taxonomic IDs (taxIDs) using the [`taxonomizr`](https://cran.r-project.org/package=taxonomizr) R package. It reads a list of bacterial names, verifies input format, and creates outputs:
 - Unique taxIDs 
 - Bacterial names without matching taxID
 - Duplicate taxID with corresponding species names
