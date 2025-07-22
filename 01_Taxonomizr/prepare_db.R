@@ -20,7 +20,7 @@ prepare_db <- function(work_dir, db_file = "accessionTaxa.sql", force = FALSE) {
   if (file.exists(db_path) && !force) {
     message("Database already exists: ", db_path)
   } else {
-    message("Creating a database in: ", db_path)
+    message("Creating accessionTaxa database in: ", db_path)
     prepareDatabase(db_path)
   }
 }
