@@ -1,8 +1,7 @@
-prepare_ID <- function(work_dir, bacteria_file, db_file = "accessionTaxa.sql", 
+prepare_ID <- function(work_dir, bacteria_file, db_file, 
                        output = "txid.txt",
                        fail_output = "missing_ID.txt",
-                       dup_output = "duplicate_ID.txt",
-                       make_db = TRUE) {
+                       dup_output = "duplicate_ID.txt") {
   
   # Check if 'taxonomizr' package is installed; if not, install it
   if (!require("taxonomizr")) {
@@ -17,11 +16,6 @@ prepare_ID <- function(work_dir, bacteria_file, db_file = "accessionTaxa.sql",
   fail_output <- file.path(work_dir, fail_output)
   dup_output <- file.path(work_dir, dup_output)
   
-  # Optionally create the taxonomy database if requested
-  if (make_db) {
-    message("Creating accessionTaxa database in: ", db_file)
-    prepareDatabase(db_file)
-  }
   
   # Read bacterial names from input file and trim whitespace
   bacteria <- readLines(bacteria_file)
@@ -39,7 +33,7 @@ prepare_ID <- function(work_dir, bacteria_file, db_file = "accessionTaxa.sql",
   }
   
   # Prevent names with taxonomic prefixes like 's__' or 'g__'
-  if (any(grepl("^s__", bacteria) | grepl("[a-z]{1}__", bacteria))) {
+  if (any(grepl("^s__", bacteria) | grepl("^[a-z]__\\S+", bacteria))) {
     stop("The input file contains taxonomic prefixes such as “s__”. Please remove them.")
   }
   
