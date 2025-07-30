@@ -1,4 +1,8 @@
 buildKEGGMatrix <- function(input_dir, output_file, save_files = TRUE, verbose = TRUE) {
+
+ if (!require("hash")) {
+    install.packages("hash")
+  }
   
   library(hash)
   
