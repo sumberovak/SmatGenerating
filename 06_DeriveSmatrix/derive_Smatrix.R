@@ -21,6 +21,13 @@ derive_Smatrix <- function(
   # Read the species-by-KOs table (KO counts or presence per species)
   speBYkos.df <- read.table(spe_by_kos_path, sep = "\t", header = TRUE, check.names = FALSE)
   kosBYspe <- t(as.matrix(speBYkos.df))
+    
+  # Check the existence of KOs in the EMM matrix
+  missing_kos <- setdiff(colnames(kosBYspe), colnames(EMM.mat))
+  if (length(missing_kos) > 0) {
+    warning("The following KOs from kosBYspe do not occur in EMM.mat:\n",
+            paste(missing_kos, collapse = ", "))
+  }
   
   # Find common KOs (columns) between the KO/species matrix and EMM matrix
   shared_kos <- intersect(colnames(kosBYspe), colnames(EMM.mat))
@@ -49,3 +56,4 @@ derive_Smatrix <- function(
   # Return cleaned matrix invisibly (won't print in console unless explicitly called)
   return(invisible(Smatrix.cleaned))
 }
+
