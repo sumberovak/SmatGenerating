@@ -39,7 +39,7 @@ Two `.csv` files will be created:
 1. `<output_prefix>ToBeCleaned.csv` – the raw product matrix (may contain zero rows/columns)
 2. `<output_prefix>.csv` – cleaned version with zero-only rows/columns removed
 
-If any KOs from the `kosBYspe` input file are not present in the EMM matrix, a warning will be issued listing the missing KOs. These are automatically excluded from the computation, and only the shared subset is used.
+If any KOs from the `kosBYspe` input file are not present in the `EMM.mat`, a warning will be issued listing the missing KOs. These are automatically excluded from the computation, and only the shared subset is used.
 
 ## Example
 
