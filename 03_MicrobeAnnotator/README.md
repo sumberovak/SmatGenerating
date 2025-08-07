@@ -13,7 +13,7 @@ The aim was to obtain functional profiles of selected microorganisms, which were
   - BLAST ≥ 2.11.0
   - DIAMOND ≥ 2.0.9
   - SWORD ≥ 1.0.4
-- HMMER (installed via pip: `hmmer==0.1.0`)
+- HMMER == 0.1.0 (installed via pip)
 - Python ≥ 3.6, < 3.8
 - Mamba — a fast, drop-in replacement for Conda, used here for environment management and package installation.
 
