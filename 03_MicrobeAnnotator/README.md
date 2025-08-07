@@ -26,8 +26,6 @@ The aim was to obtain functional profiles of selected microorganisms, which were
 - `pywget == 3.2`
 - `requests == 2.25.1`
 - `seaborn == 0.11.1`
-"""
-
 
 ## Example Workflow Used in This Project
 
