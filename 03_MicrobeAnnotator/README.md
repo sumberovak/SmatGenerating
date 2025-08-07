@@ -1,6 +1,6 @@
 # Functional Annotation of Microbial Proteomes using MicrobeAnnotator
 
-This repository documents the usage of [**MicrobeAnnotator**](https://github.com/cruizperez/MicrobeAnnotator). **MicrobeAnnotator** is a comprehensive pipeline for functional annotation of microbial genomes. It integrates results from multiple reference databases, including KEGG Orthology, UniRef, and COG, to generate a metabolic and functional profile of a given genome or proteome.
+This repository documents the usage of [**MicrobeAnnotator**](https://github.com/cruizperez/MicrobeAnnotator). **MicrobeAnnotator** is a comprehensive pipeline for functional annotation of microbial genomes. It integrates results from multiple reference databases, including KOfam, SwissProt, TrEMBL, and RefSeq, to generate a metabolic and functional profile of a given genome or proteome.
 
 The aim was to obtain functional profiles of selected microorganisms, which were then used in the next step of the analysis.
 
