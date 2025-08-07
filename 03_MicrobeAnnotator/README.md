@@ -1,11 +1,14 @@
 # Functional Annotation of Microbial Proteomes using MicrobeAnnotator
 
-This repository documents the usage of [**MicrobeAnnotator**](https://github.com/cruizperez/MicrobeAnnotator). **MicrobeAnnotator** is a comprehensive pipeline for functional annotation of microbial genomes. It integrates results from multiple reference databases, including KOfam, SwissProt, TrEMBL, and RefSeq, to generate a metabolic and functional profile of a given genome or proteome.
+This repository documents the usage of [**MicrobeAnnotator**](https://github.com/cruizperez/MicrobeAnnotator). **MicrobeAnnotator** is a comprehensive pipeline for functional annotation of microbial proteomes. It integrates results from multiple reference databases, including KOfam, SwissProt, TrEMBL, and RefSeq, to generate a metabolic and functional profile of a given genome or proteome.
 
 The aim was to obtain functional profiles of selected microorganisms, which were then used in the next step of the analysis.
 
 
 ## Requirements
+
+### Environment Management:
+- **Mamba** — a fast, drop-in replacement for Conda, used here for environment creation and package installation.
 
 ### Programs:
 - Aspera Connect
@@ -15,7 +18,6 @@ The aim was to obtain functional profiles of selected microorganisms, which were
   - SWORD ≥ 1.0.4
 - HMMER == 0.1.0 (installed via pip)
 - Python ≥ 3.6, < 3.8
-- Mamba — a fast, drop-in replacement for Conda, used here for environment management and package installation.
 
 ### Python Modules:
 - `attrs == 20.3.0`
@@ -40,33 +42,26 @@ The following example demonstrates the specific workflow used in this project fo
 ### Example
 
 ```bash
-# Load mamba environment manager 
+# Load mamba environment manager
 module add mambaforge
 
 # Create environment and install MicrobeAnnotator
 mamba create -n ma_env -c conda-forge -c bioconda -c defaults python=3.7 microbeannotator=2.0.5
 
+# Activate the environment
 mamba activate ma_env
 
 # Build annotation database using DIAMOND
-microbeannotator_db_builder \\
-  -d /path/to/MicrobeAnnotator_DB \\
-  -m diamond \\
-  -t 16 \\
-  --no_aspera
+microbeannotator_db_builder -d /path/to/MicrobeAnnotator_DB -m diamond -t 16 --no_aspera
 
-# List all FASTA input files
+# Navigate to the directory with input FASTA files
 cd path/to/input/fasta/files
-ls *.fasta > input_files.txt
+
+# List all FASTA files into input list
+ls *.fasta > path/to/input_files.txt
 
 # Run MicrobeAnnotator
-microbeannotator \\
-  -l input_files.txt \\
-  -d /path/to/MicrobeAnnotator_DB \\
-  -o ./annotation_results \\
-  -m blast \\
-  -p 5 \\
-  -t 8
+microbeannotator -l path/to/input_files.txt -d /path/to/MicrobeAnnotator_DB -o ./annotation_results -m blast -p 5 -t 8
 ```
 
 #### Main Parameters:
@@ -80,4 +75,7 @@ microbeannotator \\
 
 ## Outputs
 
-The primary relevant output for downstream analysis is the `annotation_results/` directory, which contains annotation tables per file and the list of KO numbers present in the file.
+The primary relevant output for downstream analysis is the `annotation_results/` directory, which contains:
+
+- Annotation tables for each input FASTA file, summarizing predicted gene functions.
+- Lists of KEGG Orthology (KO) identifiers found in each file, used to evaluate the metabolic potential of the microbial proteomes.
