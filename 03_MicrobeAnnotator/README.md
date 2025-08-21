@@ -34,7 +34,7 @@ The aim was to obtain functional profiles of selected microorganisms, which were
 The following example demonstrates the specific workflow used in this project for preparing annotation databases and running MicrobeAnnotator on predicted protein sequences. 
 
 ### Steps:
-1. Create a conda environment and install MicrobeAnnotator.
+1. Create a mamba environment and install MicrobeAnnotator.
 2. Build the annotation database using DIAMOND.
 3. Prepare a list of input protein FASTA files.
 4. Run MicrobeAnnotator with custom settings.
