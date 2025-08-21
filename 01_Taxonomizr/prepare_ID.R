@@ -11,7 +11,6 @@ prepare_ID <- function(work_dir, bacteria_file, db_file,
   library(taxonomizr)
   
   # Build full file paths based on working directory
-  db_file <- file.path(work_dir, db_file)
   output <- file.path(work_dir, output)
   fail_output <- file.path(work_dir, fail_output)
   dup_output <- file.path(work_dir, dup_output)
@@ -78,3 +77,4 @@ prepare_ID <- function(work_dir, bacteria_file, db_file,
     message("No duplicate IDs found.")
   }
 }
+
