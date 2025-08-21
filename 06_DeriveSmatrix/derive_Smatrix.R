@@ -53,7 +53,8 @@ derive_Smatrix <- function(
   write.table(Smatrix.cleaned, sep = "\t", row.names = TRUE, col.names = TRUE,
               file = file.path(output_dir, paste0(output_prefix, ".csv")))
   
-  # Return cleaned matrix invisibly (won't print in console unless explicitly called)
+  # Return cleaned matrix invisibly 
   return(invisible(Smatrix.cleaned))
 }
+
 
