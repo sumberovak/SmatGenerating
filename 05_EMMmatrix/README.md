@@ -37,7 +37,7 @@ kegg_reaction_map(
 - Intermediate progress is saved in `processed_reactions` to resume if interrupted.
 - Unique pathway IDs are saved in `unique_reactions`.
 
-## Dependencies
+## Required R packages
 
 - `KEGGREST`
 - `pathview`
@@ -89,7 +89,7 @@ kegg_data <- kegg_reaction_info(
   - `Reaction_info`: Detailed information for each reaction.
   - `kos_to_rxns`: KO–Reaction mapping table.
 
-## Dependencies
+## Required R packages
 
 - `KEGGREST`
 - `data.table`
@@ -138,7 +138,7 @@ ko_cmpd_matrix <- build_EMMmatrix(
 - The function returns a matrix (`ko_cmpd_matrix`) with KOs as rows and compounds as columns.
 - Intermediate files saved in `out_prefix` include KEGG compounds, expanded synonyms, KO–EC mappings, BRENDA tables, and compound–KO role tables.
 
-## Dependencies
+## Required R packages
 
 - `data.table`
 - `KEGGREST`
