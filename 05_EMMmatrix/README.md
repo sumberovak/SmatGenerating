@@ -147,8 +147,9 @@ ko_cmpd_matrix <- build_EMMmatrix(
 ### Other
 - `utils.R` (contains custom parsing and helper functions)
 
-## Notes on `utils.R`
+## Notes
 
+### `utils.R`
 The utilities provide:
 
 - Loading and normalizing KEGG compounds and glycans.
