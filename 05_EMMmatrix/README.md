@@ -50,3 +50,131 @@ kegg_reaction_map(
 - **unique_pathways.RDS**: Stores all unique pathway IDs found.
 - **KGML/XML files**: Downloaded KEGG pathway files in the specified directory.
 
+---
+# KEGG Reaction Information Downloader
+
+The R function `kegg_reaction_info` downloads KEGG Orthology (KO) and Reaction information, creating a KO–Reaction mapping table and saving metadata.
+
+## Features
+
+- Downloads all KOs and Reactions from KEGG.
+- Retrieves detailed information for each reaction.
+- Optionally filters for a subset of KOs.
+- Creates a KO–Reaction mapping table.
+- Saves metadata and output in R data files.
+
+## Parameters
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| `out_prefix` | Directory or prefix path for saving output files | `""` |
+| `save_out` | Save the final KO–Reaction mapping output | `TRUE` |
+| `save_metadata` | Save intermediate metadata (all KOs and reactions info) | `TRUE` |
+| `ko_subset` | Optional file path containing a list of KOs to filter | `NULL` |
+
+## Usage
+
+```r
+# Load necessary library
+library(KEGGREST)
+library(data.table)
+
+# Run the function
+kegg_data <- kegg_reaction_info(
+  out_prefix = "./output",
+  save_out = TRUE,
+  save_metadata = TRUE,
+  ko_subset = NULL
+)
+```
+
+- `kegg_data` contains:
+  - `KOs`: List of all KOs (filtered if `ko_subset` is provided).
+  - `Reactions`: List of all KEGG Reactions.
+  - `Reaction_info`: Detailed information for each reaction.
+  - `kos_to_rxns`: KO–Reaction mapping table.
+
+## Dependencies
+
+- `KEGGREST`
+- `data.table`
+
+## Output
+
+- **KeggReactions.rda**: Final KO–Reaction mapping saved if `save_out = TRUE`.
+- **all_kegg_metadata_1.Rdata**: Metadata including KOs, Reactions, and Reaction info.
+- **all_kegg_metadata_2.Rdata**: Metadata including KO–Reaction mapping table.
+- All output files are saved in the specified `out_prefix` directory.
+
+---
+# Build EMM Matrix
+
+The R function `build_EMMmatrix` constructs a KO–Compound (EMM) matrix by integrating KEGG reactions, EC numbers, KO mappings, and BRENDA database information. It leverages a set of utility functions (`utils.R`) for parsing and normalizing compounds, reactions, and stoichiometry.
+
+## Features
+
+- Loads and expands KEGG compound and glycan tables with synonyms.
+- Processes KEGG reactions and extracts enzyme EC numbers, reaction equations, stoichiometry, and directionality.
+- Downloads KO–EC mappings from KEGG.
+- Integrates BRENDA database to infer reaction direction when KEGG information is ambiguous.
+- Builds a compound–KO role table and collapses stoichiometry to generate a KO–Compound matrix.
+- Saves all intermediate datasets and final matrix.
+
+## Parameters
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| `utils` | Path to `utils.R` file containing helper functions | required |
+| `kegg_reactions` | Path to R data file containing KEGG reactions metadata | required |
+| `reaction_mapformula` | Path to reaction map text file (from `kegg_reaction_map`) | required |
+| `out_prefix` | Directory prefix for saving intermediate and final outputs | `""` |
+
+## Usage
+
+```r
+# Run the function
+ko_cmpd_matrix <- build_EMMmatrix(
+  utils = "utils.R",
+  kegg_reactions = "KeggReactions.rda",
+  reaction_mapformula = "reaction_mapformula.txt",
+  out_prefix = "./emm_output"
+)
+```
+
+- The function returns a matrix (`ko_cmpd_matrix`) with KOs as rows and compounds as columns.
+- Intermediate files saved in `out_prefix` include KEGG compounds, expanded synonyms, KO–EC mappings, BRENDA tables, and compound–KO role tables.
+
+## Dependencies
+
+- `data.table`
+- `KEGGREST`
+- `brendaDb`
+- `stringr`
+- `utils.R` (contains custom parsing and helper functions)
+
+## Notes on `utils.R`
+
+The utilities provide:
+
+- Loading and normalizing KEGG compounds and glycans.
+- Expanding compound synonyms.
+- Parsing stoichiometric terms and reaction sides.
+- Safe wrappers for KEGG API queries.
+- Functions for extracting and inferring reaction direction using BRENDA.
+- Functions for building the compound–EC role table.
+
+Ensure `utils.R` is sourced correctly to provide these helper functions.
+
+## Output
+
+- **ko_cmpd_matrix.rdata**: The final KO–Compound matrix.
+- **Intermediate files in `out_prefix`**:
+  - `kegg_cmpds.rdata`: KEGG compound table.
+  - `kegg_compounds_df_exp.rdata`: Expanded compound synonyms.
+  - `ec_map.rdata`: KO–EC mapping table.
+  - `brenda_tbl.rdata`: Parsed BRENDA database.
+  - `cmpd_ko_role_table_combined.rdata`: Combined compound–KO role table.
+
+The function provides a robust workflow to integrate multi-source biochemical data into a structured EMM matrix suitable for downstream analysis.
+
+
