@@ -6,11 +6,11 @@ get_kegg_reaction_info <- function(out_prefix= "", save_out = T, save_metadata =
   
   library(data.table)
   
-  # Step 1: Download all KOs and Reactions from KEGG
+  # Download all KOs and Reactions from KEGG
   all_kegg <- list(KOs = gsub("ko:","",names(KEGGREST::keggList("ko")), fixed=T),
                    Reactions = gsub("rn:", "", names(KEGGREST::keggList("reaction")), fixed = T))
   
-  # Step 2: Download detailed reaction info for each Reaction
+  # Download detailed reaction info for each Reaction
   all_kegg$Reaction_info <- lapply(all_kegg$Reactions, function(x){
     Sys.sleep(1)
     return(KEGGREST::keggGet(x)[[1]]) 
@@ -19,14 +19,13 @@ get_kegg_reaction_info <- function(out_prefix= "", save_out = T, save_metadata =
   
   if(save_metadata) save(all_kegg, file = file.path(out_prefix, "all_kegg_metadata_1.Rdata"))
   
-  # Step 3: Filter for specific KOs if ko_subset is provided
+  # Filter for specific KOs if ko_subset is provided
   if(!is.null(ko_subset)){ 
     kolist <- scan(ko_subset, what = character(), sep = "\n", quiet = TRUE)
-    # Filter the list of KOs
     all_kegg$KOs <- all_kegg$KOs[all_kegg$KOs %in% kolist]
   }
    
-  # Step 4: Create KO–Reaction mapping table
+  # Create KO–Reaction mapping table
   ko_reaction_list <- list()
   for (ko in all_kegg$KOs) {
     try({
@@ -50,7 +49,7 @@ get_kegg_reaction_info <- function(out_prefix= "", save_out = T, save_metadata =
   all_kegg$kos_to_rxns <- ko_reaction_table
   if(save_metadata) save(all_kegg, file = file.path(out_prefix, "all_kegg_metadata_2.Rdata"))
   
-  # Step 5: Save output if requested
+  # Save output if requested
   if(save_out) save(all_kegg, file = file.path(out_prefix, "KeggReactions.rda"))
   return(all_kegg)
 }
