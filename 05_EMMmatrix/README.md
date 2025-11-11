@@ -23,12 +23,6 @@ This R function `kegg_reaction_map` downloads KEGG pathway XML files, extracts r
 ## Usage
 
 ```r
-# Load necessary libraries
-library(KEGGREST)
-library(pathview)
-library(XML)
-
-# Run the function
 kegg_reaction_map(
   out_dir = "kgml_files",
   output_file = "reaction_mapformula.txt",
