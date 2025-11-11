@@ -148,10 +148,10 @@ ko_cmpd_matrix <- build_EMMmatrix(
 - `utils.R` (contains custom parsing and helper functions)
 
 ## Notes
+If you encounter problems with `DownloadBrenda()`, try `hotfix_collect_inf()` (see line 90 in `03_build_EMMmatrix.R`).
 
 ### `utils.R`
 The utilities provide:
-
 - Loading and normalizing KEGG compounds and glycans.
 - Expanding compound synonyms.
 - Parsing stoichiometric terms and reaction sides.
