@@ -138,12 +138,13 @@ ko_cmpd_matrix <- build_EMMmatrix(
 - The function returns a matrix (`ko_cmpd_matrix`) with KOs as rows and compounds as columns.
 - Intermediate files saved in `out_prefix` include KEGG compounds, expanded synonyms, KO–EC mappings, BRENDA tables, and compound–KO role tables.
 
-## Required R packages
-
+## Required 
+### R packages
 - `data.table`
 - `KEGGREST`
 - `brendaDb`
 - `stringr`
+### Other
 - `utils.R` (contains custom parsing and helper functions)
 
 ## Notes on `utils.R`
