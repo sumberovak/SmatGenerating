@@ -12,11 +12,11 @@ kegg_reaction_map <- function(
   
   dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
   
-  #1) Get the list of all possible reactions
+  # Get the list of all possible reactions
   reaction_list <- keggList("reaction")
   reaction_ids <- names(reaction_list)
   
-  #2) Get the list of all KEGG metabolic pathways
+  # Get the list of all KEGG metabolic pathways
   pathway_list <- keggList("pathway/ko")
   pathway_ids <- gsub("path:map", "", names(pathway_list))
   
@@ -26,7 +26,7 @@ kegg_reaction_map <- function(
     stringsAsFactors = FALSE
   )
   
-  #3) Download files for the reaction_mapformula.txt
+  # Download files for the reaction_mapformula.txt
   # Due to a limited number of queries, the function has been adjusted to continue from the last processed index.
   if (file.exists(processed_reactions)) {
     processed <- readRDS(processed_reactions)
@@ -60,7 +60,7 @@ kegg_reaction_map <- function(
     kegg.dir = out_dir
   )
   
-  #4) Extraction of the equation for each reaction and each pathway
+  # Extraction of the equation for each reaction and each pathway
   files <- list.files(out_dir, pattern = "\\.xml$", full.names = TRUE)
   output_lines <- c()
   
