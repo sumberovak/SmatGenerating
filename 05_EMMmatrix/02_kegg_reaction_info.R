@@ -1,4 +1,4 @@
-get_kegg_reaction_info <- function(out_prefix= "", save_out = T, save_metadata = T, ko_subset = NULL) {
+kegg_reaction_info <- function(out_prefix= "", save_out = T, save_metadata = T, ko_subset = NULL) {
   
   if (!require("data.table")) {
     install.packages("data.table", repos = "https://cran.r-project.org")
