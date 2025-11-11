@@ -79,7 +79,7 @@ kegg_data <- kegg_reaction_info(
   out_prefix = "path/to/output/directory",
   save_out = TRUE,
   save_metadata = TRUE,
-  ko_subset = path/to/ko_subset.txt
+  ko_subset = "path/to/ko_subset.txt"
 )
 ```
 
