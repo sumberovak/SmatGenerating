@@ -70,7 +70,7 @@ The R function `kegg_reaction_info` downloads KEGG Orthology (KO) and Reaction i
 | `out_prefix` | Directory or prefix path for saving output files | `""` |
 | `save_out` | Save the final KO–Reaction mapping output | `TRUE` |
 | `save_metadata` | Save intermediate metadata (all KOs and reactions info) | `TRUE` |
-| `ko_subset` | Optional file path containing a list of KOs to filter | `NULL` |
+| `ko_subset` | Optional file path containing a text file of KOs to filter | `NULL` |
 
 ## Usage
 
@@ -79,7 +79,7 @@ kegg_data <- kegg_reaction_info(
   out_prefix = "path/to/output/directory",
   save_out = TRUE,
   save_metadata = TRUE,
-  ko_subset = NULL
+  ko_subset = path/to/ko_subset.txt
 )
 ```
 
@@ -93,6 +93,9 @@ kegg_data <- kegg_reaction_info(
 
 - `KEGGREST`
 - `data.table`
+
+## Notes
+- If only some KOs need to be used, they can be defined in `ko_subset.txt`, where each KO will be on a separate line.
 
 ## Output
 
@@ -148,7 +151,7 @@ ko_cmpd_matrix <- build_EMMmatrix(
 - `utils.R` (contains custom parsing and helper functions)
 
 ## Notes
-If you encounter problems with `DownloadBrenda()`, try `hotfix_collect_inf()` (see line 90 in `03_build_EMMmatrix.R`).
+- If you encounter problems with `DownloadBrenda()`, try `hotfix_collect_inf()` (see line 90 in `03_build_EMMmatrix.R`).
 
 ### `utils.R`
 The utilities provide:
