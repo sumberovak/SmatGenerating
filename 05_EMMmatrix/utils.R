@@ -561,3 +561,15 @@ build_cmpd_ec_role_table <- function(
   
   rbindlist(cmpd_list, fill = TRUE)
 }
+
+# HOTFIX for collect(Inf) compatibility
+hotfix_collect_inf <- function() {
+  if (!requireNamespace("dplyr", quietly = TRUE) ||
+      !requireNamespace("dbplyr", quietly = TRUE)) {
+    stop("Please install dplyr and dbplyr first.")
+  }
+  # Replace the dplyr S3 method so unnamed 'Inf' is treated as n = Inf
+  fun <- function(x, n = Inf, ...) dbplyr:::collect.tbl_sql(x, n = n, ...)
+  registerS3method("collect", "tbl_sql", fun, envir = asNamespace("dplyr"))
+  message("Hotfix installed: dplyr::collect.tbl_sql now accepts 'n = Inf'.")
+}
