@@ -25,8 +25,7 @@ get_kegg_reaction_info <- function(out_prefix= "", save_out = T, save_metadata =
     # Filter the list of KOs
     all_kegg$KOs <- all_kegg$KOs[all_kegg$KOs %in% kolist]
   }
-  
-  
+   
   # Step 4: Create KO–Reaction mapping table
   ko_reaction_list <- list()
   for (ko in all_kegg$KOs) {
