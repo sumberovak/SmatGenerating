@@ -1,4 +1,4 @@
-# KEGG Reaction Map Generator
+# kegg_reaction_map()
 
 This R function `kegg_reaction_map` downloads KEGG pathway XML files, extracts reaction equations, and generates a comprehensive reaction map.
 
@@ -51,7 +51,7 @@ kegg_reaction_map(
 - **KGML/XML files**: Downloaded KEGG pathway files in the specified directory.
 
 ---
-# KEGG Reaction Information Downloader
+# kegg_reaction_info()
 
 The R function `kegg_reaction_info` downloads KEGG Orthology (KO) and Reaction information, creating a KO–Reaction mapping table and saving metadata.
 
@@ -75,13 +75,8 @@ The R function `kegg_reaction_info` downloads KEGG Orthology (KO) and Reaction i
 ## Usage
 
 ```r
-# Load necessary library
-library(KEGGREST)
-library(data.table)
-
-# Run the function
 kegg_data <- kegg_reaction_info(
-  out_prefix = "./output",
+  out_prefix = "path/to/output/directory",
   save_out = TRUE,
   save_metadata = TRUE,
   ko_subset = NULL
@@ -107,7 +102,7 @@ kegg_data <- kegg_reaction_info(
 - All output files are saved in the specified `out_prefix` directory.
 
 ---
-# Build EMM Matrix
+# build_EMMmatrix()
 
 The R function `build_EMMmatrix` constructs a KO–Compound (EMM) matrix by integrating KEGG reactions, EC numbers, KO mappings, and BRENDA database information. It leverages a set of utility functions (`utils.R`) for parsing and normalizing compounds, reactions, and stoichiometry.
 
@@ -132,12 +127,11 @@ The R function `build_EMMmatrix` constructs a KO–Compound (EMM) matrix by inte
 ## Usage
 
 ```r
-# Run the function
 ko_cmpd_matrix <- build_EMMmatrix(
-  utils = "utils.R",
-  kegg_reactions = "KeggReactions.rda",
-  reaction_mapformula = "reaction_mapformula.txt",
-  out_prefix = "./emm_output"
+  utils = "path/to/utils.R",
+  kegg_reactions = "path/to/KeggReactions.rda",
+  reaction_mapformula = "path/to/reaction_mapformula.txt",
+  out_prefix = "path/to/output/directory"
 )
 ```
 
