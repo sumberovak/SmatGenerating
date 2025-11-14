@@ -123,8 +123,8 @@ The R function `build_EMMmatrix` constructs a KO–Compound (EMM) matrix by inte
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `utils` | Path to `utils.R` file containing helper functions | required |
-| `kegg_reactions` | Path to R data file containing KEGG reactions metadata | required |
-| `reaction_mapformula` | Path to reaction map text file (from `kegg_reaction_map`) | required |
+| `kegg_reactions` | Path to R data file containing KEGG reactions data: `KeggReactions.rda` (from `kegg_reaction_info()`) | required |
+| `reaction_mapformula` | Path to reaction map text file: `reaction_mapformula.txt` (from `kegg_reaction_map()`) | required |
 | `out_prefix` | Directory prefix for saving intermediate and final outputs | `""` |
 
 ## Usage
