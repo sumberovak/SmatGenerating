@@ -193,4 +193,15 @@ Ensure `utils.R` is sourced correctly to provide these helper functions.
 
 The function provides a robust workflow to integrate multi-source biochemical data into a structured EMM matrix suitable for downstream analysis.
 
+## Workflow
+```mermaid
+flowchart LR
 
+    A[Load `KeggReactions.rda`] --> B[Create table with coefficients, reaction direction, left and right compounds]
+    B --> C[Download EC-KO maps from KEGG]
+    C --> D[Download and load Brenda database]
+    D --> E[Load `reaction_mapformula.txt`]
+    E --> F[Run build_cmpd_ec_role_table to process each EC]
+    F --> G[Combine EC results into a list]
+    G --> H[Merge EC with KO and build the EMM matrix]
+```
