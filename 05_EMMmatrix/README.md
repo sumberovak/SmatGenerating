@@ -58,9 +58,9 @@ flowchart TD
     B --> C[Download KGML files for each pathway]
     C --> D[Assign reactions to one or more pathways]
     D --> E[Extract reactions from pathways]
-    E --> F[Determine reaction direction | from KGML attributes]
+    E --> F[Determine reaction direction from KGML attributes]
     F --> G[Extract substrates and products]
-    G --> H[Combine extracted components into final reaction equations]
+    G --> H[Combine into final reaction equations]
 ```
 ---
 # kegg_reaction_info()
