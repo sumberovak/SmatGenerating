@@ -170,7 +170,7 @@ ko_cmpd_matrix <- build_EMMmatrix(
 ## Notes
 - If you encounter problems with `DownloadBrenda()`, try `hotfix_collect_inf()` (see line 90 in `03_build_EMMmatrix.R`).
 
-### `utils.R`
+## `utils.R`
 The utilities provide:
 - Loading and normalizing KEGG compounds and glycans.
 - Expanding compound synonyms.
@@ -180,6 +180,53 @@ The utilities provide:
 - Functions for building the compound–EC role table.
 
 Ensure `utils.R` is sourced correctly to provide these helper functions.
+
+### Functions:
+- **`get_kegg_compound_table()`** - loads all KEGG compounds and glycans and returns a
+data table
+- **`expand_kegg_compound_synonyms()`** - splits KEGG compound names into synonyms and normalizes each synonym
+- **`create_name_to_cid_lookup()`** - creates a mapping *normalized compound names → KEGG compound ID*
+
+#### Reaction Equation Parsing
+- **`parse_stoich_term()`** - parses a single stoichiometric term into compound ID, coefficient, and
+polymer expression
+- **`split_plus_outside_parens()`** - splits reaction sides by `"+"` (ignoring plus signs inside
+parentheses)
+- **`parse_equation_side()`** - parses left or right side of a KEGG equation
+- **`eval_coef()`** -evaluates stoichiometric expressions containing `"n"`
+
+#### Direction from BRENDA database
+- **`infer_direction_from_brenda()`** - infers reaction direction using BRENDA substrate/product tables, strict
+and relaxed matching, and scoring
+
+#### Safe wrappers and helper functions for working with equations
+- **`safe_kegg_get()` / `safe_kegg_link()`** - wrappers with retry logic for KEGG API calls
+- **`safe_QueryBrenda()`** - safe wrapper for `QueryBrenda()`
+- **`.split_equation()`** - detects reaction direction from equation (`=>` or `<=>`)
+- **`.extract_cg_ids()`** - extracts KEGG C/G identifiers from an equation side
+- **`load_pathway_prior()`** - parses `reaction_mapformula.txt` to extract reaction IDs, equations,
+direction, and compounds
+- **`hotfix_collect_inf()`** - use when there is a problem with the `DownloadBrenda()`
+
+#### Main Function: `build_cmpd_ec_role_table()`
+- the core function linking EC → reaction → compounds → role → stoichiometry → direction → evidence source
+
+##### Workflow:
+- **1. Retrieve KEGG enzyme entry**
+- **2. Retrieve KEGG reactions linked to the EC**
+- **3. Determine reaction direction (priority cascade)**
+	-  **KEGG reaction equation**
+	- **KEGG enzyme substrate/product**
+	-  **BRENDA inference**
+	- **Pathway priors**
+	- **Fallback: ambiguous**
+
+- **4. Assign Reaction Roles**
+- **5. EC Without Reactions**
+
+##### Output:
+- a tidy table with EC, Reaction_ID, Compound, Role, Stoichiometry,
+Direction, Confidence, Source, Equation
 
 ## Output
 
