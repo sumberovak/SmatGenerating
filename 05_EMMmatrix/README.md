@@ -202,5 +202,5 @@ flowchart LR
     C --> D[Download and load Brenda database]
     D --> E[Load `reaction_mapformula.txt`]
     E --> F[Run build_cmpd_ec_role_table to process each EC, Combine EC results into a list]
-    F --> GMerge EC with KO and build the EMM matrix]
+    F --> G[Merge EC with KO and build the EMM matrix]
 ```
