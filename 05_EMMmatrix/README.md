@@ -62,6 +62,17 @@ flowchart TD
     F --> G[Extract substrates and products]
     G --> H[Combine into final reaction equations]
 ```
+```mermaid
+flowchart LR
+
+    A[Download reactions] --> B[Download metabolic pathways]
+    B --> C[Download KGML files]
+    C --> D[Assign reactions to pathways]
+    D --> E[Extract reactions]
+    E --> F[Determine reaction direction]
+    F --> G[Extract substrates & products]
+    G --> H[Combine into final equations]
+```
 ---
 # kegg_reaction_info()
 
