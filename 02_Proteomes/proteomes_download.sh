@@ -28,5 +28,7 @@ print "to be taken online at NCBI\n";
 $out_file='output.' . $line . '.fasta';
 
 `esearch -db "protein" -query $keyForEUTIL | efetch -format fasta > $out_file`;
- sleep(10);
+ sleep(1);
 }
+
+close $fh;
