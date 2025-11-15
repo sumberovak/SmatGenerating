@@ -52,26 +52,12 @@ kegg_reaction_map(
 
 ## Workflow
 ```mermaid
-flowchart TD
-
-    A[Download all reactions from KEGG] --> B[Download all metabolic pathways from KEGG]
-    B --> C[Download KGML files for each pathway]
-    C --> D[Assign reactions to one or more pathways]
-    D --> E[Extract reactions from pathways]
-    E --> F[Determine reaction direction from KGML attributes]
-    F --> G[Extract substrates and products]
-    G --> H[Combine into final reaction equations]
-```
-```mermaid
 flowchart LR
 
-    A[Download reactions] --> B[Download metabolic pathways]
-    B --> C[Download KGML files]
+    A[Download reactions (KEGG)] --> B[Download metabolic pathways (KEGG)]
+    B --> C[Download KGML files (KEGG)]
     C --> D[Assign reactions to pathways]
-    D --> E[Extract reactions]
-    E --> F[Determine reaction direction]
-    F --> G[Extract substrates & products]
-    G --> H[Combine into final equations]
+    D --> E[Extract reactions + Determine reaction direction + Extract substrates & products + Combine into final equations]
 ```
 ---
 # kegg_reaction_info()
