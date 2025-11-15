@@ -114,6 +114,13 @@ kegg_data <- kegg_reaction_info(
 - **all_kegg_metadata_2.Rdata**: Metadata including KO–Reaction mapping table.
 - All output files are saved in the specified `out_prefix` directory.
 
+## Workflow
+```mermaid
+flowchart LR
+
+    A[Download all KOs from KEGG] --> B[Download metadata for each reaction from KEGG]
+    B --> C[Assign KOs to reactions]
+```
 ---
 # build_EMMmatrix()
 
