@@ -213,17 +213,17 @@ direction, and compounds
 - the core function linking EC → reaction → compounds → role → stoichiometry → direction → evidence source
 
 ##### Workflow:
-**1. Retrieve KEGG enzyme entry**
-**2. Retrieve KEGG reactions linked to the EC**
-**3. Determine reaction direction (priority cascade)**
-	-  **KEGG reaction equation**
+1. **Retrieve KEGG enzyme entry**
+2. **Retrieve KEGG reactions linked to the EC**
+3. **Determine reaction direction (priority cascade)**
+	- **KEGG reaction equation**
 	- **KEGG enzyme substrate/product**
-	-  **BRENDA inference**
+	- **BRENDA inference**
 	- **Pathway priors**
 	- **Fallback: ambiguous**
 
-**4. Assign Reaction Roles**
-**5. EC Without Reactions**
+4. **Assign Reaction Roles**
+5. **EC Without Reactions**
 
 ##### Output:
 - a tidy table with EC, Reaction_ID, Compound, Role, Stoichiometry,
