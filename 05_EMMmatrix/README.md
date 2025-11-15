@@ -197,10 +197,10 @@ The function provides a robust workflow to integrate multi-source biochemical da
 ```mermaid
 flowchart LR
 
-    A[Load `KeggReactions.rda`] --> B[Create table with coefficients, reaction direction, left and right compounds]
+    A[Load KeggReactions.rda] --> B[Create table with coefficients, reaction direction, left and right compounds]
     B --> C[Download EC-KO maps from KEGG]
     C --> D[Download and load Brenda database]
-    D --> E[Load `reaction_mapformula.txt`]
+    D --> E[Load reaction_mapformula.txt]
     E --> F[Run build_cmpd_ec_role_table to process each EC, Combine EC results into a list]
     F --> G[Merge EC with KO and build the EMM matrix]
 ```
