@@ -360,6 +360,18 @@ eval_coef <- function(x, n = 1) {
   }, numeric(1))
 }
 
+# HOTFIX for collect(Inf) compatibility
+hotfix_collect_inf <- function() {
+  if (!requireNamespace("dplyr", quietly = TRUE) ||
+      !requireNamespace("dbplyr", quietly = TRUE)) {
+    stop("Please install dplyr and dbplyr first.")
+  }
+  # Replace the dplyr S3 method so unnamed 'Inf' is treated as n = Inf
+  fun <- function(x, n = Inf, ...) dbplyr:::collect.tbl_sql(x, n = n, ...)
+  registerS3method("collect", "tbl_sql", fun, envir = asNamespace("dplyr"))
+  message("Hotfix installed: dplyr::collect.tbl_sql now accepts 'n = Inf'.")
+}
+
 # This function takes a set of EC numbers and integrates data from KEGG reactions, 
 # enzyme entries, BRENDA database, and optionally pathway priors to determine the role 
 # (substrate or product) of compounds in each reaction, along with stoichiometry, 
@@ -560,16 +572,4 @@ build_cmpd_ec_role_table <- function(
   }
   
   rbindlist(cmpd_list, fill = TRUE)
-}
-
-# HOTFIX for collect(Inf) compatibility
-hotfix_collect_inf <- function() {
-  if (!requireNamespace("dplyr", quietly = TRUE) ||
-      !requireNamespace("dbplyr", quietly = TRUE)) {
-    stop("Please install dplyr and dbplyr first.")
-  }
-  # Replace the dplyr S3 method so unnamed 'Inf' is treated as n = Inf
-  fun <- function(x, n = Inf, ...) dbplyr:::collect.tbl_sql(x, n = n, ...)
-  registerS3method("collect", "tbl_sql", fun, envir = asNamespace("dplyr"))
-  message("Hotfix installed: dplyr::collect.tbl_sql now accepts 'n = Inf'.")
 }
