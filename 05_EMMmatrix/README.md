@@ -50,6 +50,20 @@ kegg_reaction_map(
 - **unique_pathways.RDS**: Stores all unique pathway IDs found.
 - **KGML/XML files**: Downloaded KEGG pathway files in the specified directory.
 
+## Workflow
+## Workflow Overview
+
+```mermaid
+flowchart TD
+
+    A[Download all reactions from KEGG] --> B[Download all metabolic pathways from KEGG]
+    B --> C[Download KGML files for each pathway]
+    C --> D[Assign reactions to one or more pathways]
+    D --> E[Extract reactions from pathways]
+    E --> F[Determine reaction direction<br/>(from KGML attributes)]
+    F --> G[Extract substrates and products]
+    G --> H[Combine extracted components into final reaction equations]
+
 ---
 # kegg_reaction_info()
 
