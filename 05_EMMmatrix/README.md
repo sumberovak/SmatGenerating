@@ -184,7 +184,7 @@ Ensure `utils.R` is sourced correctly to provide these helper functions.
 ## Output
 
 - **ko_cmpd_matrix.rdata**: The final KO–Compound matrix.
-- **Intermediate files in `out_prefix`**:
+- **Intermediate files**:
   - `kegg_cmpds.rdata`: KEGG compound table.
   - `kegg_compounds_df_exp.rdata`: Expanded compound synonyms.
   - `ec_map.rdata`: KO–EC mapping table.
