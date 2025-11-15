@@ -182,6 +182,7 @@ The utilities provide:
 Ensure `utils.R` is sourced correctly to provide these helper functions.
 
 ### Functions:
+#### Preparation of a KEGG list of compounds and synonyms
 - **`get_kegg_compound_table()`** - loads all KEGG compounds and glycans and returns a
 data table
 - **`expand_kegg_compound_synonyms()`** - splits KEGG compound names into synonyms and normalizes each synonym
