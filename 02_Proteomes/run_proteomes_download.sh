@@ -1,6 +1,6 @@
 #!/bin/bash
 
-run_proteome_download() {
+run_proteomes_download() {
 
     WORKDIR="$1"
     INPUT_FILE="$2"
