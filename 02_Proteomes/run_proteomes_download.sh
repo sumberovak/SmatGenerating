@@ -15,11 +15,10 @@ run_proteomes_download() {
     ROUND=1
     while true; do
 
-        # 1) Running a Perl script over CURRENT_LIST
+        # Running a Perl script over CURRENT_LIST
         perl "$PERL_SCRIPT" "$CURRENT_LIST"
 
-        # 2) Checking downloaded files
-        
+        # Checking downloaded files
         REMOVED="removed_ids.txt"
         MISSING="missing_ids.txt"
 
@@ -37,19 +36,22 @@ run_proteomes_download() {
             fi
         done
 
-        # Downloaded ID
+        # Identify successfully downloaded IDs
         ls "$WORKDIR"/*.fasta 2>/dev/null | \
             sed 's:.*/output\.::; s:\.fasta$::' | \
             sort -u > existing_ids.txt
 
+        # Compare with current list to find missing IDs
         sort -u "$CURRENT_LIST" > sorted_ids.txt
         comm -23 sorted_ids.txt existing_ids.txt > "$MISSING"
         rm existing_ids.txt sorted_ids.txt
 
+        # Stop if all IDs were retrieved
         if [ ! -s "$MISSING" ]; then
             break
         fi
 
+        # Retry only the missing IDs
         cp "$MISSING" "$CURRENT_LIST"
 
         ROUND=$((ROUND + 1))
