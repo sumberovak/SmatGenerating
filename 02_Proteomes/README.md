@@ -24,6 +24,18 @@ The workflow supports multiple download rounds, ensuring robust and complete ret
  - Builds an NCBI Entrez query.
  - Runs `esearch` and `efetch` to download all protein sequences in FASTA format.
  - Saves each output file as `output.<TAXID>.fasta`.
+ - A sleep(1) pause is included to avoid overloading NCBI servers.
 
 ## run_download.sh
 Bash wrapper that automates repeated download attempts, removes empty files, and identifies missing proteomes.
+
+### Workflow:
+- Repeatedly runs the `download_proteome.pl` script on the list of remaining taxonomy IDs.
+- Detection and removal of empty files.
+- Identification of IDs for which no proteome file is available.
+- Download attempts continue until all protein FASTA files are successfully retrieved.
+
+### Example usage
+```r
+bash run_download.sh <WORKDIR> <TAXID_LIST> <PERL_SCRIPT>
+```
