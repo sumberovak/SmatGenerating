@@ -17,6 +17,8 @@ The workflow supports multiple download rounds, ensuring robust and complete ret
 -  Work file `removed_ids.txt` with IDs whose FASTA files were empty and deleted in last run.
 -  Work file `missing_ids.txt` with IDs that were not downloaded yet.
 
+---
+
 ## download_proteome.pl
  Perl script that downloads protein FASTA files from NCBI for each taxonomy ID.
  ### Workflow:
@@ -25,6 +27,8 @@ The workflow supports multiple download rounds, ensuring robust and complete ret
  - Runs `esearch` and `efetch` to download all protein sequences in FASTA format.
  - Saves each output file as `output.<TAXID>.fasta`.
  - A sleep(1) pause is included to avoid overloading NCBI servers.
+
+---
 
 ## run_download.sh
 Bash wrapper that automates repeated download attempts, removes empty files, and identifies missing proteomes.
