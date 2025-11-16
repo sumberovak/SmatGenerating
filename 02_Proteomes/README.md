@@ -4,7 +4,7 @@ The input is a text file containing NCBI Taxonomy IDs (one per line).
 The workflow supports multiple download rounds, ensuring robust and complete retrieval of all protein FASTA files.
 
 ## Requirements
-- Pearl
+- Perl
 - Bash
 - Entrez Direct (E-utilities)
 
