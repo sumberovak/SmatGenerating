@@ -34,7 +34,7 @@ db_path <- prepare_db(work_dir = "results/taxdb", force = TRUE)
 
 The `prepare_ID()` function maps bacterial species names to their corresponding taxonomic IDs (taxIDs) using a two-step strategy:
 
-1. **Primary search:** local [`taxonomizr`](https://cran.r-project.org/package=taxonomizr) database (`accessionTaxa.sql`)
+1. **Primary search:** local `taxonomizr` database (`accessionTaxa.sql`)
 2. **Fallback search:** NCBI Taxonomy via the `rentrez` API if no local match is found
 
 The function reads a list of bacterial names, verifies input format, and creates outputs:
