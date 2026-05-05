@@ -100,5 +100,5 @@ prepare_ID(
 
 ### Notes
 
-- In rare cases where a taxonomic identifier cannot be retrieved either from the local `taxonomizr` database or via the NCBI Taxonomy API, manual curation may be required. These unresolved cases are reported in the `fail_output` file and should be inspected individually to ensure correct taxonomic assignment.
+In rare cases where a taxonomic identifier cannot be retrieved either from the local `taxonomizr` database or via the NCBI Taxonomy API, manual curation may be required. These unresolved cases are reported in the `fail_output` file and should be inspected individually to ensure correct taxonomic assignment.
 
