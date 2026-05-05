@@ -29,7 +29,7 @@ buildKEGGMatrix(input_dir, output_file, save_files = TRUE, verbose = TRUE)
 - It builds a composite hash key combining taxon ID and KEGG ID to count occurrences.
 - After constructing the count matrix, all non-zero values are converted into `1` (presence), while zero values remain `0` (absence).
 - Outputs a binary matrix with unique KEGG IDs as rows and taxon IDs as columns.
-- If `save_files = TRUE`, KEGG matrix will be saved into a file.
+- If `save_files = TRUE`, the binary KEGG matrix is written to `output_file`.
 
 ## Example
 
