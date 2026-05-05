@@ -17,7 +17,7 @@ buildKEGGMatrix(input_dir, output_file, save_files = TRUE, verbose = TRUE)
 
 - **input_dir** - Path to the directory containing `.annot` files.
 - **output_file** - Path (including filename) where the output matrix will be saved as a tab-separated file.
-- **save_files** - Whether to save the binary matrix and hash table to disk (default: TRUE).
+- **save_files** - Whether to save the binary KEGG matrix (default: TRUE).
 - **verbose** - Whether to print progress messages during processing (default: TRUE).
 
 ## Description
@@ -29,7 +29,7 @@ buildKEGGMatrix(input_dir, output_file, save_files = TRUE, verbose = TRUE)
 - It builds a composite hash key combining taxon ID and KEGG ID to count occurrences.
 - After constructing the count matrix, all non-zero values are converted into `1` (presence), while zero values remain `0` (absence).
 - Outputs a binary matrix with unique KEGG IDs as rows and taxon IDs as columns.
-- If `save_files = TRUE`, a `.rda` file containing the internal hash table will also be saved alongside the matrix.
+- If `save_files = TRUE`, KEGG matrix will be saved into a file.
 
 ## Example
 
