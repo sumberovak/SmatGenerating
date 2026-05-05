@@ -32,19 +32,23 @@ db_path <- prepare_db(work_dir = "results/taxdb", force = TRUE)
 
 ### Description
 
-The `prepare_ID()` function maps bacterial species names to their corresponding taxonomic IDs (taxIDs) using the [`taxonomizr`](https://cran.r-project.org/package=taxonomizr) R package. It reads a list of bacterial names, verifies input format, and creates outputs:
+The `prepare_ID()` function maps bacterial species names to their corresponding taxonomic IDs (taxIDs) using a two-step strategy:
+
+1. **Primary search:** local [`taxonomizr`](https://cran.r-project.org/package=taxonomizr) database (`accessionTaxa.sql`)
+2. **Fallback search:** NCBI Taxonomy via the `rentrez` API if no local match is found
+
+The function reads a list of bacterial names, verifies input format, and creates outputs:
 - Unique taxIDs 
 - Bacterial names without matching taxID
 - Duplicate taxID with corresponding species names
-- Optionally the taxonomic database
 
 ### System Requirements
 
-- R (≥ 3.0.0), tested on R 4.4.2
+- R R (≥ 4.0.0 recommended), tested on R 4.4.2
 
-### Installation
+### Dependencies
 
-The function automatically installs and loads the taxonomizr package if not already installed.
+The function automatically installs and loads the `taxonomizr` and `rentrez` packages if not already installed.
 
 ### Usage
 
@@ -58,7 +62,7 @@ prepare_ID(work_dir,
 ```
 ### Parameters
 
-- **work_dir** – Path to the working directory containing the input file.  
+- **work_dir** – Path to the working/output directory where result files will be saved. 
 - **bacteria_file** – File with bacterial species names (one per line, e.g., “Genus species”).  
 - **db_file** – Path to the taxonomy database.  
 - **output** – Filename for output file containing unique taxIDs (default: “txid.txt”).  
@@ -67,7 +71,8 @@ prepare_ID(work_dir,
 
 ### Input File Format (bacterial_file)
 
-Input file should be plain text file with one bacterial name per line. Each name must contain at least two parts: genus and species (e.g., *Escherichia coli*). Bacterial names can’t include taxonomic prefixes like s__ or g__.
+- Input file should be plain text file with one bacterial name per line.
+- Bacterial names can’t include taxonomic prefixes like s__ or g__.
 
 #### Example
 
@@ -80,7 +85,7 @@ Bacillus subtilis
 ### Output files
 
 - **Output**: Unique taxonomic IDs assigned to input species. Duplicates and missing values are removed.  
-- **Fail_output**: Species names that could not be assigned any taxID.  
+- **Fail_output**: Species names that could not be assigned any taxID from either the local taxonomizr database or NCBI.  
 - **Dup_output**: TaxIDs that correspond to multiple species names, with list of those species.  
 
 ### Example
