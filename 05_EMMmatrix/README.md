@@ -124,7 +124,7 @@ flowchart LR
 ---
 # build_EMMmatrix()
 
-The R function `build_EMMmatrix` constructs a KO–Compound (EMM) matrix by integrating KEGG reactions, EC numbers, KO mappings, and BRENDA database information. It leverages a set of utility functions (`utils.R`) for parsing and normalizing compounds, reactions, and stoichiometry.
+The R function `build_EMMmatrix` constructs a Environmental Metabolome Matrix (EMM matrix) by integrating KEGG reactions, EC numbers, KO mappings, and BRENDA database information. It leverages a set of utility functions (`utils.R`) for parsing and normalizing compounds, reactions, and stoichiometry.
 
 ## Features
 
@@ -230,7 +230,7 @@ Direction, Confidence, Source, Equation
 
 ## Output
 
-- **ko_cmpd_matrix.rdata**: The final KO–Compound matrix.
+- **ko_cmpd_matrix.rdata**: The final EMM matrix.
 - **Intermediate files**:
   - `kegg_cmpds.rdata`: KEGG compound table.
   - `kegg_compounds_df_exp.rdata`: Expanded compound synonyms.
