@@ -19,8 +19,9 @@ buildKEGGMatrix <- function(input_dir, output_file, save_files = TRUE, verbose =
   # Iterate through each .annot file
   for (TXT_path in txt_files) {
     TXT <- basename(TXT_path)  
-    filename_parts <- strsplit(TXT, "\\.")[[1]]
-    infoNCBItxnID <- filename_parts[2]
+    #filename_parts <- strsplit(TXT, "\\.")[[1]]
+    #infoNCBItxnID <- filename_parts[2]
+    infoNCBItxnID <- sub(".*proteome_([0-9]+)\\.faa\\.annot.*", "\\1", TXT)
     
     if (!(infoNCBItxnID %in% infoNCBItxnID_values)) {
       infoNCBItxnID_values <- c(infoNCBItxnID_values, infoNCBItxnID)
@@ -76,13 +77,16 @@ buildKEGGMatrix <- function(input_dir, output_file, save_files = TRUE, verbose =
     }
   }
   
+  # Conversion to a binary matrix
+  matrix_binary <- as.data.frame(ifelse(matrix_data == 0, 0, 1))
+  
   # Save the hash object and matrix if save_files is TRUE
   if (save_files) {
     save(H, file = sub("\\.txt$", ".rda", output_file))  
-    write.table(matrix_data, file = output_file, sep = "\t", quote = FALSE)
+    write.table(matrix_binary, file = output_file, sep = "\t", quote = FALSE)
     if (verbose) cat("Done. The output matrix has been saved to:", output_file, "\n")
   }
   
   # Return the matrix
-  return(matrix_data)
+  return(matrix_binary)
 }
