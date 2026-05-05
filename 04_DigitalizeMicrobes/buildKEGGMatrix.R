@@ -19,8 +19,6 @@ buildKEGGMatrix <- function(input_dir, output_file, save_files = TRUE, verbose =
   # Iterate through each .annot file
   for (TXT_path in txt_files) {
     TXT <- basename(TXT_path)  
-    #filename_parts <- strsplit(TXT, "\\.")[[1]]
-    #infoNCBItxnID <- filename_parts[2]
     infoNCBItxnID <- sub(".*proteome_([0-9]+)\\.faa\\.annot.*", "\\1", TXT)
     
     if (!(infoNCBItxnID %in% infoNCBItxnID_values)) {
