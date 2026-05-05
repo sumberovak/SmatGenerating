@@ -2,7 +2,7 @@ derive_Smatrix <- function(
     emm_path,
     spe_by_kos_path,
     output_dir = ".",
-    output_prefix = "SmatrixAtSpeciesLevelResolution"
+    output_prefix = "Smatrix"
 ) {
   
   # Check if input files exist, stop execution with an error message if not
@@ -24,10 +24,18 @@ derive_Smatrix <- function(
   kosBYspe <- as.matrix(kosBYspe)
     
   # Check the existence of KOs in the EMM matrix
-  missing_kos <- setdiff(rownames(kosBYspe), colnames(ko_cmpd_matrix))
+  missing_kos <- setdiff(rownames(kosBYspe), colnames(ko_cmpd_matrix))  
   if (length(missing_kos) > 0) {
     warning("The following KOs from KEGG matrix do not occur in EMM matrix:\n",
             paste(missing_kos, collapse = ", "))
+    
+    write.table(
+      missing_kos,
+      file = file.path(output_dir, "missing_KOs.txt"),
+      quote = FALSE,
+      row.names = FALSE,
+      col.names = FALSE
+    )
   }
   
   # Find common KOs (columns) between the KEGG matrix and EMM matrix
@@ -44,15 +52,15 @@ derive_Smatrix <- function(
   
   # Save the raw (uncleaned) S matrix to file
   write.table(S.matrix, sep = "\t", row.names = TRUE, col.names = TRUE,
-              file = file.path(output_dir, paste0(output_prefix, "ToBeCleaned.csv")))
+              file = file.path(output_dir, paste0(output_prefix, "ToBeCleaned.tsv")))
   
   # Remove rows and columns with only zeros (no signal)
   Smatrix.cleaned <- S.matrix[rowSums(S.matrix) != 0, colSums(S.matrix) != 0]
   cat("Dimensions of the cleaned", dim(Smatrix.cleaned), "\n")
   
-  # Save the cleaned S matrix to file
+  # Save the cleaned S matrix to a file
   write.table(Smatrix.cleaned, sep = "\t", row.names = TRUE, col.names = TRUE,
-              file = file.path(output_dir, paste0(output_prefix, ".csv")))
+              file = file.path(output_dir, paste0(output_prefix, ".tsv")))
   
   # Return cleaned matrix invisibly 
   return(invisible(Smatrix.cleaned))
