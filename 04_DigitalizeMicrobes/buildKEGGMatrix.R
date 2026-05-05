@@ -78,9 +78,8 @@ buildKEGGMatrix <- function(input_dir, output_file, save_files = TRUE, verbose =
   # Conversion to a binary matrix
   matrix_binary <- as.data.frame(ifelse(matrix_data == 0, 0, 1))
   
-  # Save the hash object and matrix if save_files is TRUE
-  if (save_files) {
-    save(H, file = sub("\\.txt$", ".rda", output_file))  
+  # Save the binary KEGG matrix if save_files is TRUE
+  if (save_files) { 
     write.table(matrix_binary, file = output_file, sep = "\t", quote = FALSE)
     if (verbose) cat("Done. The output matrix has been saved to:", output_file, "\n")
   }
