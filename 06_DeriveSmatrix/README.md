@@ -21,7 +21,7 @@ derive_Smatrix(
     emm_path,
     spe_by_kos_path,
     output_dir = ".",
-    output_prefix = "SmatrixAtSpeciesLevelResolution"
+    output_prefix = "Smatrix"
 )
 ```
 
@@ -30,16 +30,16 @@ derive_Smatrix(
 - `emm_path`: Path to the `.rda` file containing the `ko_cmpd_matrix` object (KO-compound matrix).
 - `spe_by_kos_path`: Path to a tab-separated file of the KEGG matrix (binary presence/absence matrix).
 - `output_dir`: Directory to store output files (default: current working directory).
-- `output_prefix`: Prefix for output filenames (default: `SmatrixAtSpeciesLevelResolution`).
+- `output_prefix`: Prefix for output filenames (default: `Smatrix`).
 
 ## Outputs
 
-Two `.csv` files will be created:
+Two `.tsv` files will be created:
 
-1. `<output_prefix>ToBeCleaned.csv` – the raw S matrix (may contain zero rows/columns)
-2. `<output_prefix>.csv` – cleaned S matrix with zero-only rows/columns removed
+1. `<output_prefix>ToBeCleaned.tsv` – the raw S matrix (may contain zero rows/columns)
+2. `<output_prefix>.tsv` – cleaned S matrix with zero-only rows/columns removed
 
-If any KOs from the KEGG matrix are not present in the EMM matrix, a warning will be issued listing the missing KOs. These are automatically excluded from the computation, and only the shared subset is used.
+- If any KOs from the KEGG matrix are not present in the EMM matrix, a warning is issued and the missing KOs are additionally written to a text file (`missing_KOs.txt`) in the output directory. These are automatically excluded from the computation, and only the shared subset is used.
 
 ## Description
 - The function first verifies that EMM matrix and KEGG matrix files exist.
@@ -58,6 +58,6 @@ derive_Smatrix(
   emm_path = "ko_cmpd_matrix.rda",
   spe_by_kos_path = "kegg_binary_matrix.txt",
   output_dir = "output",
-  output_prefix = "MySmatrix"
+  output_prefix = "Smatrix"
 )
 ```
