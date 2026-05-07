@@ -3,16 +3,12 @@
 This repository implements a comprehensive bioinformatics workflow in for predicting the metabolic potential of microbial organisms. The pipeline transforms a simple list of bacterial species into a S-matrix, which describes the relationship between microbial taxa and their predicted ability to produce or consume specific metabolites.
 
 ## Workflow
-
-```mermaid
-
-flowchart LR
-    A["Download reactions from KEGG"] --> B["Download metabolic pathways from KEGG"]
-    B --> C["Download KGML files from KEGG"]
-    C --> D["Assign reactions to pathways"]
-    D --> E["Extract reactions, Determine direction, Extract metabolites"]
-    E --> F["Combine into final equations"]
-```
+1. Taxonomic Mapping - NCBI Taxonomy
+2. Proteome Retrieval - NCBI Datasets
+3. Functional Annotation - MicrobeAnnotator
+4. KEGG Matrix Construction (KO by Taxon)
+5. Environmental Metabolome Matrix EMM (Compound by KO)
+6. atrix of Bacterial Metabolic Potential (S-matrix) - PRMT Framework
 
 ## Pipeline description
 
