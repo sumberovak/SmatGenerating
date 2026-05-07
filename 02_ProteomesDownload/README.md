@@ -18,7 +18,7 @@ The pipeline retrieves protein FASTA files for a list of NCBI Taxonomy IDs and i
 
 ## Overview
 The workflow consists of:
-1. A Perl script (`download_proteomes.pl`) that downloads proteomes using the NCBI Datasets CLI
+1. A Perl script (`download_proteomes.pl`) that downloads proteomes using the **NCBI Datasets CLI**
 2. A Bash wrapper (`run_download.sh`) that manages iterative execution, failure tracking, and convergence-based stopping
 
 All dataset selection parameters (e.g. genome type, assembly source, assembly level, and included sequence types) follow the official specifications of the **NCBI Datasets CLI**.
