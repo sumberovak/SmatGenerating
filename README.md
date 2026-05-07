@@ -5,8 +5,13 @@ This repository implements a comprehensive bioinformatics workflow in for predic
 ## Workflow
 
 ```mermaid
+
 flowchart LR
-A --> B
+    A["Download reactions from KEGG"] --> B["Download metabolic pathways from KEGG"]
+    B --> C["Download KGML files from KEGG"]
+    C --> D["Assign reactions to pathways"]
+    D --> E["Extract reactions, Determine direction, Extract metabolites"]
+    E --> F["Combine into final equations"]
 ```
 
 ## Pipeline description
