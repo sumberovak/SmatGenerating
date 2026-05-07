@@ -15,6 +15,18 @@ flowchart TD
     G --> H[S Matrix Derivation PRMT Framework]
     H --> I[Species-level Metabolic Potential Profiles]
 ```
+```mermaid
+flowchart LR
+
+A[Species list] --> B[Taxonomic mapping]
+B --> C[Proteome retrieval]
+C --> D[Functional annotation]
+D --> E[KO assignment]
+E --> F[KEGG matrix]
+F --> G[Metabolome matrix]
+G --> H[S matrix PRMT]
+H --> I[Metabolic profiles]
+```
 
 ## Pipeline description
 
