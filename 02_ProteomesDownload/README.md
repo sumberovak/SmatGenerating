@@ -34,8 +34,6 @@ All dataset selection parameters (e.g. NCBI API key, assembly source, assembly l
 
 ## Output
 -  `proteome_<taxid>_protein.faa` – protein FASTA file per taxonomy ID
--  `current_ids.txt` – IDs processed in the current iteration
--  `missing_ids.txt` – IDs not yet successfully retrieved
 -  `unresolved_ids.txt` – IDs with no detectable progress after iteration convergence
 Temporary archives and extraction directories are removed automatically.
 
