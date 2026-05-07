@@ -1,6 +1,6 @@
 # Microbial Metabolic Potential Pipeline
 
-This repository implements a comprehensive bioinformatics workflow in for predicting the metabolic potential of microbial organisms. The pipeline transforms a simple list of bacterial species into a S-matrix, which describes the relationship between microbial taxa and their predicted ability to produce or consume specific metabolites.
+This repository implements a comprehensive bioinformatics workflow in for predicting the metabolic potential of microbial organisms. The pipeline transforms a simple list of bacterial species into a S-matrix, which describes the relationship between microbial taxa and their predicted ability to produce or consume specific metabolites. Each step of the workflow is accompanied by its own detailed documentation, providing explanations, implementation details, and usage instructions.
 
 ## Workflow
 1. Taxonomic Mapping - NCBI Taxonomy
