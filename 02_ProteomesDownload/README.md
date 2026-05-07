@@ -1,7 +1,7 @@
 # Proteome Downloader
 This repository contains two scripts designed to download proteomes from NCBI using [**NCBI Datasets Command Line Tool**](https://www.ncbi.nlm.nih.gov/datasets/) and custom automation workflow written i Pearl and Bash.  
 
-> O’Leary NA, Cox E, Holmes JB, Anderson WR, Falk R, Hem V, Tsuchiya MTN, Schuler GD, Zhang X, Torcivia J, Ketter A, Breen L, Cothran J, Bajwa H, Tinne J, Meric PA, Hlavina W, Schneider VA. Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. Sci Data. 2024 Jul 5;11(1):732. doi: 10.1038/s41597-024-03571-y. PMID: 38969627; PMCID: PMC11226681.
+> O’Leary, N. A., Cox, E., Holmes, J. B., Anderson, W. R., Falk, R., Hem, V., Tsuchiya, M. T. N., Schuler, G. D., Zhang, X., Torcivia, J., Ketter, A., Breen, L., Cothran, J., Bajwa, H., Tinne, J., Meric, P. A., Hlavina, W., & Schneider, V. A. (2024b). Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. Scientific Data, 11(1), 732. https://doi.org/10.1038/s41597-024-03571-y
 
 The pipeline retrieves protein FASTA files for a list of NCBI Taxonomy IDs and iteratively retries missing entries until all available proteomes are downloaded or no further progress can be made.
 
