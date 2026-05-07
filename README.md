@@ -15,6 +15,7 @@ flowchart TD
     G --> H[S Matrix Derivation PRMT Framework]
     H --> I[Species-level Metabolic Potential Profiles]
 ```
+
 ## Pipeline description
 
 ### 1. Taxonomic Mapping and Data Acquisition
