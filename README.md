@@ -5,27 +5,13 @@ This repository implements a comprehensive bioinformatics workflow in for predic
 ## Workflow
 
 ```mermaid
-flowchart TD
-    A[Input: Microbial Species List] --> B[Taxonomic Mapping - NCBI Taxonomy]
-    B --> C[Proteome Retrieval - NCBI Datasets]
-    C --> D[Functional Annotation - MicrobeAnnotator]
-    D --> E[KO Assignment and Filtering]
-    E --> F[KEGG Matrix Construction KO by Taxon]
-    F --> G[Environmental Metabolome Matrix EMM]
-    G --> H[S Matrix Derivation PRMT Framework]
-    H --> I[Species-level Metabolic Potential Profiles]
-```
-```mermaid
 flowchart LR
 
-A[Species list] --> B[Taxonomic mapping]
-B --> C[Proteome retrieval]
-C --> D[Functional annotation]
-D --> E[KO assignment]
-E --> F[KEGG matrix]
-F --> G[Metabolome matrix]
-G --> H[S matrix PRMT]
-H --> I[Metabolic profiles]
+    A[Download reactions from KEGG] --> B[Download metabolic pathways from KEGG]
+    B --> C[Download KGML files from KEGG]
+    C --> D[Assign reactions to pathways]
+    D --> E[Extract reactions, Determine reaction direction, Extract substrates & products]
+    E --> F[Combine into final equations]
 ```
 
 ## Pipeline description
