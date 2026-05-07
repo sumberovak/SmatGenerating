@@ -7,7 +7,7 @@ The resulting S-matrix represents the predicted metabolic potential of each micr
 
 This function implements the **Predicted Relative Metabolomic Turnover (PRMT)** approach as described by:
 
-> Larsen PE, Field D, Gilbert JA. *Predicted Relative Metabolomic Turnover (PRMT): determining metabolic turnover from a coastal marine metagenomic dataset*. Microb Inform Exp. 2011 Jun 14;1(1):4. doi: [10.1186/2042-5783-1-4](https://doi.org/10.1186/2042-5783-1-4)
+> Larsen, P. E., Collart, F. R., Field, D., Meyer, F., Keegan, K. P., Henry, C. S., McGrath, J., Quinn, J., & Gilbert, J. A. (2011). Predicted Relative Metabolomic Turnover (PRMT): determining metabolic turnover from a coastal marine metagenomic dataset. Microbial Informatics and Experimentation, 1(1), 4. https://doi.org/10.1186/2042-5783-1-4
 
 ## Dependencies
 
