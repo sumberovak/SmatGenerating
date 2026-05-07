@@ -1,5 +1,5 @@
 # Proteome Downloader
-This repository contains two scripts designed to download proteomes from NCBI using [**NCBI Datasets Command Line Tool**](https://www.ncbi.nlm.nih.gov/datasets/) and custom automation workflow written i Pearl and Bash.  
+This repository contains two scripts designed to download proteomes from NCBI using [**NCBI Datasets Command Line Tool**](https://www.ncbi.nlm.nih.gov/datasets/) and custom automation workflow written in Perl and Bash.  
 
 > O’Leary, N. A., Cox, E., Holmes, J. B., Anderson, W. R., Falk, R., Hem, V., Tsuchiya, M. T. N., Schuler, G. D., Zhang, X., Torcivia, J., Ketter, A., Breen, L., Cothran, J., Bajwa, H., Tinne, J., Meric, P. A., Hlavina, W., & Schneider, V. A. (2024b). Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. Scientific Data, 11(1), 732. https://doi.org/10.1038/s41597-024-03571-y
 
@@ -18,10 +18,10 @@ The pipeline retrieves protein FASTA files for a list of NCBI Taxonomy IDs and i
 
 ## Overview
 The workflow consists of:
-1. A Perl script (`download_proteomes.pl`) that downloads proteomes using the **NCBI Datasets CLI**
+1. A Perl script (`download_proteomes.pl`) that downloads proteomes using the **NCBI Datasets Command Line Tool**
 2. A Bash wrapper (`run_download.sh`) that manages iterative execution, failure tracking, and convergence-based stopping
 
-All dataset selection parameters (e.g. NCBI API key, assembly source, assembly level) follow the official specifications of the **NCBI Datasets CLI**.
+All dataset selection parameters (e.g.assembly source, assembly level) follow the official specifications of the **NCBI Datasets Command Line Tool**.
 
 ## Input
 - A plain text file (`.txt`) with one NCBI taxonomy ID per line.
@@ -33,14 +33,14 @@ All dataset selection parameters (e.g. NCBI API key, assembly source, assembly l
 ```
 
 ## Output
--  `proteome_<taxid>_protein.faa` – protein FASTA file per taxonomy ID
+-  protein FASTA file per taxonomy ID
 -  `unresolved_ids.txt` – IDs with no detectable progress after iteration convergence
-Temporary archives and extraction directories are removed automatically.
+Temporary archives and extraction directories are removed.
 
 ---
 
 ## download_proteomes.pl
- Perl script that downloads protein FASTA files from **NCBI Datasets CLI** for each taxonomy ID.
+ Perl script that downloads protein FASTA files from **NCBI Datasets Command Line Tool** for each taxonomy ID.
  ### Workflow:
  - Reads taxonomy IDs from input file
  - Builds `datasets download genome taxon` command for each ID
@@ -54,7 +54,7 @@ Temporary archives and extraction directories are removed automatically.
 
 ---
 
-## run_download.sh
+## run_proteomes_download.sh
 Bash wrapper that automates repeated download attempts, removes empty files, and identifies missing proteomes.
 
 ### Workflow:
@@ -68,7 +68,7 @@ Bash wrapper that automates repeated download attempts, removes empty files, and
 
 ### Example usage
 ```
-run_download \
+run_proteomes_download \
     <WORKDIR> \
     <TAXID_LIST> \
     <PERL_SCRIPT> \
