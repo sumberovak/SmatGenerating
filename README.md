@@ -19,13 +19,13 @@ Microbial species names are systematically mapped to **NCBI Taxonomy identifiers
 Proteomes are retrieved from the NCBI Datasets resource using an iterative, failure-tolerant downloading strategy.
 
 ### 3. Functional Annotation of Proteomes
-Recovered proteomes are functionally annotated using **MicrobeAnnotator**, which assigns **KEGG Orthology (KO)** identifiers to predicted protein sequences. 
+Recovered proteomes are functionally annotated using MicrobeAnnotator, which assigns KEGG Orthology (KO) identifiers to predicted protein sequences. 
 
 ### 4. Construction of the KEGG Functional Matrix
 A binary **KO × Taxon matrix** is generated, representing the presence or absence of KEGG orthologs across microbial taxa. This matrix forms the basis for downstream metabolic inference.
 
 ### 5. Environmental Metabolome Matrix (EMM)
-The EMM matrix integrates multiple biochemical knowledge bases, including **KEGG reaction networks and BRENDA enzyme data**, to establish relationships between:
+The EMM matrix integrates multiple biochemical knowledge bases, including KEGG reaction networks and BRENDA enzyme data, to establish relationships between:
 - enzymes (EC numbers / KOs)
 - biochemical reactions
 - metabolites
