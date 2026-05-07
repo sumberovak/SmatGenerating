@@ -1,32 +1,58 @@
 # Proteome Downloader
-This repository contains two scripts designed to download proteomes from NCBI using **Entrez Direct (E-utilities)** (`esearch`, `efetch`).  
-The input is a text file containing NCBI Taxonomy IDs (one per line).  
-The workflow supports multiple download rounds, ensuring robust and complete retrieval of all protein FASTA files.
+This repository contains two scripts designed to download proteomes from NCBI using [**NCBI Datasets Command Line Tool**](https://www.ncbi.nlm.nih.gov/datasets/) and custom automation workflow written i Pearl and Bash.  
+
+> O'Leary NA, Cox E, Holmes JB, Anderson WR, Falk R, Hem V, Tsuchiya MTN, Schuler GD, Zhang X, Torcivia J, Ketter A, Breen L, Cothran J, Bajwa H, Tinne J, Meric PA, Hlavina W, Schneider VA. Průzkum a získávání sekvencí a metadat pro druhy napříč stromem života pomocí datových sad NCBI. Sci Data. 5. července 2024;11(1):732. doi: 10.1038/s41597-024-03571-y. PMID: 38969627; PMCID: PMC11226681.
+
+The pipeline retrieves protein FASTA files for a list of NCBI Taxonomy IDs and iteratively retries missing entries until all available proteomes are downloaded or no further progress can be made.
 
 ## Requirements
-- Perl
-- Bash
-- Entrez Direct (E-utilities)
+
+### Software
+* Perl
+* Bash
+
+### NCBI dependency
+* **NCBI Datasets Command Line Tool (v2)**
+  - Installation guide: https://www.ncbi.nlm.nih.gov/datasets/docs/v2/command-line-tools/download-and-install/
+  - It is recommended to install the tool in a dedicated environment (e.g. Conda/Mamba) and ensure that the `datasets` command is available in `$PATH`.
+
+## Overview
+The workflow consists of:
+1. A Perl script (`download_proteomes.pl`) that downloads proteomes using the NCBI Datasets CLI
+2. A Bash wrapper (`run_download.sh`) that manages iterative execution, failure tracking, and convergence-based stopping
+
+All dataset selection parameters (e.g. genome type, assembly source, assembly level, and included sequence types) follow the official specifications of the **NCBI Datasets CLI**.
 
 ## Input
-- A plain text file with one NCBI taxonomy ID per line.
+- A plain text file (`.txt`) with one NCBI taxonomy ID per line.
+
+```
+562
+1280
+851
+```
 
 ## Output
--  Proteomes downloaded in fasta format in a defined folder.
--  Work file `current_ids.txt` containing IDs processed in the current round.
--  Work file `removed_ids.txt` with IDs whose FASTA files were empty and deleted in last run.
--  Work file `missing_ids.txt` with IDs that were not downloaded yet.
+-  `proteome_<taxid>_protein.faa` – protein FASTA file per taxonomy ID
+-  `current_ids.txt` – IDs processed in the current iteration
+-  `missing_ids.txt` – IDs not yet successfully retrieved
+-  `unresolved_ids.txt` – IDs with no detectable progress after iteration convergence
+Temporary archives and extraction directories are removed automatically.
 
 ---
 
-## download_proteome.pl
- Perl script that downloads protein FASTA files from NCBI for each taxonomy ID.
+## download_proteomes.pl
+ Perl script that downloads protein FASTA files from **NCBI Datasets CLI** for each taxonomy ID.
  ### Workflow:
- - Reads the list of taxonomic IDs from the input file.
- - Builds an NCBI Entrez query.
- - Runs `esearch` and `efetch` to download all protein sequences in FASTA format.
- - Saves each output file as `output.<TAXID>.fasta`.
- - A sleep(1) pause is included to avoid overloading NCBI servers.
+ - Reads taxonomy IDs from input file
+ - Builds `datasets download genome taxon` command for each ID
+ - Applies optional filters: `NCBI API key`, `assembly source`, `assembly level`
+ (see the documentation: https://www.ncbi.nlm.nih.gov/datasets/docs/v2/)
+ - Uses `--include protein` to retrieve protein sequences
+ - Extracts `.zip` archives and locates protein.faa
+ - Copies protein FASTA file into a standardized output format
+ - Removes temporary files after processing
+ - Introduces a delay between requests to respect NCBI server load
 
 ---
 
@@ -34,12 +60,21 @@ The workflow supports multiple download rounds, ensuring robust and complete ret
 Bash wrapper that automates repeated download attempts, removes empty files, and identifies missing proteomes.
 
 ### Workflow:
-- Repeatedly runs the `download_proteome.pl` script on the list of remaining taxonomy IDs.
-- Detection and removal of empty files.
-- Identification of IDs for which no proteome file is available.
-- Download attempts continue until all protein FASTA files are successfully retrieved.
+- Initializes working directory and input list
+- Executes `download_proteomes.pl` script iteratively on remaining IDs
+- Tracks successfully downloaded proteomes
+- Removes empty or invalid outputs
+- Identifies missing IDs after each iteration
+- Stops when all IDs are successfully processed, or no improvement is detected between iterations
+- Writes unresolved IDs for manual inspection
 
 ### Example usage
-```r
-bash run_download.sh <WORKDIR> <TAXID_LIST> <PERL_SCRIPT>
+```
+run_download \
+    <WORKDIR> \
+    <TAXID_LIST> \
+    <PERL_SCRIPT> \
+    [API_KEY] \
+    [SCOPE] \
+    [ASSEMBLY_LEVEL]
 ```
