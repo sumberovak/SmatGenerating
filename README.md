@@ -1,4 +1,4 @@
-This pipeline was developed by: Maria Persico, Eva Budinska, Katerina Sumberova
+This pipeline was developed by: **Maria Persico, Eva Budinska, Katerina Sumberova**
 
 # Microbial Metabolic Potential Pipeline
 
