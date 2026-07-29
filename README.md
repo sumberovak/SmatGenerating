@@ -33,6 +33,6 @@ The EMM matrix integrates multiple biochemical knowledge bases, including KEGG r
 - metabolites
 - reaction directionality and stoichiometry
 
-### 6. Matrix of Bacterial Metabolic Potential (S-matrix)
+### 6. Matrix of Bacterial Metabolic Potential (S matrix)
 The final S-matrix is computed as a matrix multiplication between the KEGG functional matrix and the EMM matrix. This operation yields a quantitative estimate of species-specific metabolic transformation potential, consistent with the PRMT framework.
 
