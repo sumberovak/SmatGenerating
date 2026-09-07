@@ -5,6 +5,7 @@ This pipeline was developed by: **Maria Persico, Eva Budinska, Katerina Sumberov
 This repository implements a comprehensive bioinformatics workflow for predicting the metabolic potential of microbial organisms. The pipeline transforms a simple list of bacterial species into a S-matrix, which describes the relationship between microbial taxa and their predicted ability to produce or consume specific metabolites. Each step of the workflow is accompanied by its own detailed documentation, providing explanations, implementation details, and usage instructions.
 
 ## Workflow
+0. Taxonomic Classification
 1. Taxonomic Mapping - NCBI Taxonomy
 2. Proteome Retrieval - NCBI Datasets
 3. Functional Annotation - MicrobeAnnotator
@@ -14,7 +15,7 @@ This repository implements a comprehensive bioinformatics workflow for predictin
 
 ## Pipeline description
 
-### 0. Taxonomic classification
+### 0. Taxonomic Classification
 Microbial taxa are taxonomically classified at the appropriate taxonomic resolution, using suitable classification tools and reference databases (e.g., MetaPhlAn, StrainPhlAn, AGORA).
 
 ### 1. Taxonomic Mapping and Data Acquisition
