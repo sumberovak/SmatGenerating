@@ -14,6 +14,9 @@ This repository implements a comprehensive bioinformatics workflow for predictin
 
 ## Pipeline description
 
+### 0. Taxonomic classification
+Microbial taxa are taxonomically classified at the appropriate taxonomic resolution, using suitable classification tools and reference databases (e.g., MetaPhlAn, StrainPhlAn, AGORA).
+
 ### 1. Taxonomic Mapping and Data Acquisition
 Microbial species names are systematically mapped to **NCBI Taxonomy identifiers**. The function incorporates both local taxonomic resolution and remote validation via the NCBI Taxonomy API. 
 
